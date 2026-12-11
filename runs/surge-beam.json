@@ -1,0 +1,80 @@
+{
+  "format": "agent-task-env/trajectory/v1",
+  "instance": "surge",
+  "policy": "beam",
+  "actions": [
+    {
+      "ticket": "S-01",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-03",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-02",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-05",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-07",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-04",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-06",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-08",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-09",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-10",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-12",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-15",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-11",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-14",
+      "queue": "general"
+    }
+  ],
+  "report": {
+    "score": 80,
+    "sla_breaches": 0,
+    "lateness_hours": 0,
+    "unrouted": 2,
+    "inversions": 0,
+    "makespan": 8,
+    "queue_load": {
+      "billing": 8,
+      "technical": 8,
+      "general": 8
+    },
+    "penalty": 20,
+    "notes": [
+      "left unrouted: S-13, S-16"
+    ]
+  }
+}

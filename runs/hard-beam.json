@@ -1,0 +1,78 @@
+{
+  "format": "agent-task-env/trajectory/v1",
+  "instance": "hard",
+  "policy": "beam",
+  "actions": [
+    {
+      "ticket": "G03",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G05",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G12",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G01",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G07",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G08",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G02",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G06",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G13",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G10",
+      "queue": "q3"
+    },
+    {
+      "ticket": "G09",
+      "queue": "q3"
+    },
+    {
+      "ticket": "G04",
+      "queue": "q3"
+    },
+    {
+      "ticket": "G15",
+      "queue": "q3"
+    }
+  ],
+  "report": {
+    "score": 65,
+    "sla_breaches": 1,
+    "lateness_hours": 1,
+    "unrouted": 3,
+    "inversions": 1,
+    "makespan": 8,
+    "queue_load": {
+      "q1": 8,
+      "q2": 8,
+      "q3": 8
+    },
+    "penalty": 35,
+    "notes": [
+      "left unrouted: G11, G14, G16",
+      "1 inversion(s) inside a queue",
+      "1 ticket(s) finished after their SLA"
+    ]
+  }
+}
