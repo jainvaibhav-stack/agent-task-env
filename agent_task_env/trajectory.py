@@ -32,6 +32,7 @@ CHECKED_FIELDS = (
     "inversions",
     "makespan",
     "queue_load",
+    "penalty",
 )
 
 

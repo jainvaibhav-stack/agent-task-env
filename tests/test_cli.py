@@ -51,7 +51,7 @@ class CliTest(unittest.TestCase):
         self.assertEqual(3, len(parsed))
         self.assertEqual({"instance", "policy", "routed", "of_tickets", "score", "sla_breaches",
                           "lateness_hours", "unrouted", "inversions", "makespan", "queue_load",
-                          "notes"}, set(parsed[0]))
+                          "penalty", "notes"}, set(parsed[0]))
 
 
 if __name__ == "__main__":

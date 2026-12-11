@@ -14,12 +14,12 @@ class GateTest(unittest.TestCase):
         self.good = trajectory.write(trajectory.build("surge", "edf"), self.dir / "surge-edf.json")
 
     def test_clean_file_passes_the_floor(self):
-        result = evaluate.check(self.good, min_score=40)
+        result = evaluate.check(self.good, min_score=70)
         self.assertTrue(result.ok, msg=result.reasons)
-        self.assertEqual(40, result.score)
+        self.assertEqual(70, result.score)
 
     def test_file_below_the_floor_fails(self):
-        result = evaluate.check(self.good, min_score=41)
+        result = evaluate.check(self.good, min_score=71)
         self.assertFalse(result.ok)
         self.assertIn("below the floor", result.reasons[0])
 

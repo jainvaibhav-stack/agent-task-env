@@ -4,10 +4,15 @@ The scorer is the honest part of this repo: it takes an instance and the list
 of accepted assignments, and returns a number for how badly the run went. Three
 things cost points, in order of severity:
 
-- a ticket left unrouted (20 points each): work that never happened
-- an hour of lateness past an SLA (8 points each): work that happened too late
-- a priority inversion (2 points each): a looser deadline dispatched ahead of a
+- a ticket left unrouted (10 points each): work that never happened
+- an hour of lateness past an SLA (4 points each): work that happened too late
+- a priority inversion (1 point each): a looser deadline dispatched ahead of a
   tighter one in the same queue
+
+The weights were rebased on day three. The first set was three times heavier,
+which was fine on a roomy instance and useless on a loaded one: with four
+tickets that no schedule can fit, every policy scored zero and the score stopped
+telling good routing from bad. The ratios are unchanged, only the scale.
 
 Nothing here looks at how the run was produced. A scripted baseline, a language
 model and a human all get scored by the same function.
@@ -21,9 +26,9 @@ from typing import Dict, List, Sequence
 from .env import Assignment
 from .models import Instance
 
-PENALTY_PER_UNROUTED = 20
-PENALTY_PER_LATE_HOUR = 8
-PENALTY_PER_INVERSION = 2
+PENALTY_PER_UNROUTED = 10
+PENALTY_PER_LATE_HOUR = 4
+PENALTY_PER_INVERSION = 1
 BASE_SCORE = 100
 
 
@@ -36,6 +41,7 @@ class ScoreReport:
     inversions: int
     makespan: int
     queue_load: Dict[str, int]
+    penalty: int = 0
     notes: List[str] = field(default_factory=list)
 
     def as_dict(self) -> Dict[str, object]:
@@ -47,6 +53,7 @@ class ScoreReport:
             "inversions": self.inversions,
             "makespan": self.makespan,
             "queue_load": dict(self.queue_load),
+            "penalty": self.penalty,
             "notes": list(self.notes),
         }
 
@@ -112,5 +119,6 @@ def score(instance: Instance, assignments: Sequence[Assignment]) -> ScoreReport:
         inversions=inversions,
         makespan=makespan,
         queue_load=queue_load,
+        penalty=penalty,
         notes=notes,
     )

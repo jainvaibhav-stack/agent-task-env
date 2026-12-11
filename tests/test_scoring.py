@@ -1,7 +1,7 @@
 import unittest
 
 from agent_task_env import data, policies
-from agent_task_env.env import Assignment
+from agent_task_env.env import Assignment, TicketQueueEnv
 from agent_task_env.models import Instance, Queue, Ticket
 from agent_task_env.scoring import (
     PENALTY_PER_INVERSION,
@@ -30,9 +30,19 @@ class ScoringTest(unittest.TestCase):
         self.assertGreater(bad.inversions, good.inversions)
 
     def test_score_never_goes_below_zero(self):
-        instance = data.steady()
-        report = score(instance, policies.run(instance, policies.latest_deadline_first).assignments)
+        # Twelve tickets, all due at hour 1, three hours of work each, in three
+        # queues that can each hold four. Every one of them is hours late.
+        hopeless = Instance(
+            name="hopeless",
+            queues=tuple(Queue(f"q{i}", 12) for i in range(3)),
+            tickets=tuple(Ticket(f"T{i:02d}", 1, 3, 1) for i in range(12)),
+        )
+        env = TicketQueueEnv(hopeless)
+        for index, ticket in enumerate(hopeless.tickets):
+            env.step(ticket.id, f"q{index % 3}")
+        report = score(hopeless, env.assignments)
         self.assertEqual(0, report.score)
+        self.assertGreater(report.lateness_hours, 0)
 
     def test_one_missing_ticket_costs_exactly_one_unrouted_penalty(self):
         instance = data.steady()
