@@ -64,6 +64,7 @@
       "technical": 7,
       "general": 7
     },
+    "penalty": 0,
     "notes": [
       "clean run: every ticket routed, every SLA met, no inversions"
     ]

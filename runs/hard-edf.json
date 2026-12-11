@@ -1,0 +1,73 @@
+{
+  "format": "agent-task-env/trajectory/v1",
+  "instance": "hard",
+  "policy": "edf",
+  "actions": [
+    {
+      "ticket": "G03",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G10",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G08",
+      "queue": "q3"
+    },
+    {
+      "ticket": "G07",
+      "queue": "q3"
+    },
+    {
+      "ticket": "G09",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G02",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G06",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G05",
+      "queue": "q2"
+    },
+    {
+      "ticket": "G11",
+      "queue": "q3"
+    },
+    {
+      "ticket": "G01",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G04",
+      "queue": "q1"
+    },
+    {
+      "ticket": "G15",
+      "queue": "q3"
+    }
+  ],
+  "report": {
+    "score": 52,
+    "sla_breaches": 2,
+    "lateness_hours": 2,
+    "unrouted": 4,
+    "inversions": 0,
+    "makespan": 8,
+    "queue_load": {
+      "q1": 8,
+      "q2": 7,
+      "q3": 7
+    },
+    "penalty": 48,
+    "notes": [
+      "left unrouted: G12, G13, G14, G16",
+      "2 ticket(s) finished after their SLA"
+    ]
+  }
+}

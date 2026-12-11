@@ -24,4 +24,4 @@ jobs:
           python -m agent_task_env --instance steady --policy all
           python -m agent_task_env --instance surge --policy all
       - name: Eval gate on recorded runs
-        run: python -m agent_task_env eval runs/steady-edf.json runs/surge-edf.json --min-score 40
+        run: python -m agent_task_env eval runs/steady-edf.json runs/surge-edf.json runs/hard-edf.json --min-score 50

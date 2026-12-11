@@ -57,7 +57,7 @@
     }
   ],
   "report": {
-    "score": 40,
+    "score": 70,
     "sla_breaches": 0,
     "lateness_hours": 0,
     "unrouted": 3,
@@ -68,6 +68,7 @@
       "technical": 8,
       "general": 8
     },
+    "penalty": 30,
     "notes": [
       "left unrouted: S-07, S-10, S-16"
     ]
