@@ -48,7 +48,7 @@ class CliTest(unittest.TestCase):
         code, output = self._quiet(["run", "--instance", "surge", "--policy", "all", "--json"])
         self.assertEqual(0, code)
         parsed = json.loads(output)
-        self.assertEqual(3, len(parsed))
+        self.assertEqual(4, len(parsed))  # three scripted policies plus the planner
         self.assertEqual({"instance", "policy", "routed", "of_tickets", "score", "sla_breaches",
                           "lateness_hours", "unrouted", "inversions", "makespan", "queue_load",
                           "penalty", "notes"}, set(parsed[0]))

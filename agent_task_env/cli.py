@@ -16,7 +16,7 @@ import json
 import sys
 from typing import List, Optional
 
-from . import benchmark, data, evaluate, policies, trajectory
+from . import benchmark, data, evaluate, policies, registry, trajectory
 from .env import TicketQueueEnv
 from .scoring import score
 
@@ -43,19 +43,19 @@ def _report(instance_name: str, policy_name: str, env: TicketQueueEnv) -> dict:
 
 
 def _check_policy(parser: argparse.ArgumentParser, name: str) -> None:
-    if name not in policies.POLICIES:
-        parser.error(f"unknown policy {name!r}, choose from {sorted(policies.POLICIES)}")
+    if name not in registry.ALL:
+        parser.error(f"unknown policy {name!r}, choose from {registry.names()}")
 
 
 def cmd_run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     instance = data.get(args.instance)
-    names = sorted(policies.POLICIES) if args.policy == "all" else [args.policy]
+    names = registry.names() if args.policy == "all" else [args.policy]
     for name in names:
         _check_policy(parser, name)
 
     results = []
     for name in names:
-        env = policies.run(instance, policies.POLICIES[name])
+        env = policies.run(instance, registry.ALL[name])
         results.append((name, env, _report(instance.name, name, env)))
 
     if args.json:

@@ -16,7 +16,15 @@ class SweepTest(unittest.TestCase):
 
     def test_every_seed_is_won_by_someone(self):
         summaries = benchmark.sweep(benchmark.seed_range(6))
-        self.assertEqual(6, sum(s.wins for s in summaries))
+        # wins counts every policy that was (joint) best on a seed, so the total
+        # is at least one per seed and can be higher when policies tie.
+        self.assertGreaterEqual(sum(s.wins for s in summaries), 6)
+        for summary in summaries:
+            self.assertLessEqual(summary.wins, 6)
+
+    def test_planner_has_the_best_mean(self):
+        summaries = benchmark.sweep(benchmark.seed_range(5))
+        self.assertEqual("beam", summaries[0].policy)
 
     def test_earliest_deadline_first_beats_worst_first_across_seeds(self):
         by_policy = {s.policy: s for s in benchmark.sweep(benchmark.seed_range(10))}

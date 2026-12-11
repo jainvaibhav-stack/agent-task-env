@@ -11,7 +11,7 @@ import statistics
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Sequence
 
-from . import generator, policies
+from . import generator, policies, registry
 from .scoring import score
 
 
@@ -47,16 +47,16 @@ def scores_by_seed(
     **params: object,
 ) -> Dict[int, Dict[str, int]]:
     """Score every policy on every seed. Returns {seed: {policy: score}}."""
-    names = list(policy_names or policies.POLICIES)
+    names = list(policy_names or registry.names())
     for name in names:
-        if name not in policies.POLICIES:
-            raise ValueError(f"unknown policy {name!r}")
+        if name not in registry.ALL:
+            raise ValueError(f"unknown policy {name!r}, choose from {registry.names()}")
 
     out: Dict[int, Dict[str, int]] = {}
     for seed in seeds:
         instance = generator.generate(seed, **params)  # type: ignore[arg-type]
         out[seed] = {
-            name: score(instance, policies.run(instance, policies.POLICIES[name]).assignments).score
+            name: score(instance, policies.run(instance, registry.ALL[name]).assignments).score
             for name in names
         }
     return out
@@ -68,7 +68,7 @@ def sweep(
     **params: object,
 ) -> List[PolicySummary]:
     """Aggregate per-policy results across seeds, best mean first."""
-    names = list(policy_names or policies.POLICIES)
+    names = list(policy_names or registry.names())
     per_seed = scores_by_seed(seeds, names, **params)
     if not per_seed:
         raise ValueError("no seeds to sweep")

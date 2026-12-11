@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from . import data, policies
+from . import data, policies, registry
 from .env import TicketQueueEnv
 from .scoring import score
 
@@ -145,9 +145,9 @@ def verify(trajectory: Trajectory) -> List[str]:
 def build(instance_name: str, policy_name: str) -> Trajectory:
     """Run a named policy and return its trajectory."""
     instance = data.get(instance_name)
-    if policy_name not in policies.POLICIES:
+    if policy_name not in registry.ALL:
         raise TrajectoryError(
-            f"unknown policy {policy_name!r}, choose from {sorted(policies.POLICIES)}"
+            f"unknown policy {policy_name!r}, choose from {registry.names()}"
         )
-    env = policies.run(instance, policies.POLICIES[policy_name])
+    env = policies.run(instance, registry.ALL[policy_name])
     return record(instance_name, policy_name, env)
