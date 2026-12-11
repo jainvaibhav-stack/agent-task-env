@@ -1,0 +1,75 @@
+{
+  "format": "agent-task-env/trajectory/v1",
+  "instance": "surge",
+  "policy": "edf",
+  "actions": [
+    {
+      "ticket": "S-03",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-01",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-06",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-09",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-05",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-15",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-11",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-02",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-08",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-13",
+      "queue": "billing"
+    },
+    {
+      "ticket": "S-14",
+      "queue": "technical"
+    },
+    {
+      "ticket": "S-12",
+      "queue": "general"
+    },
+    {
+      "ticket": "S-04",
+      "queue": "technical"
+    }
+  ],
+  "report": {
+    "score": 40,
+    "sla_breaches": 0,
+    "lateness_hours": 0,
+    "unrouted": 3,
+    "inversions": 0,
+    "makespan": 8,
+    "queue_load": {
+      "billing": 8,
+      "technical": 8,
+      "general": 8
+    },
+    "notes": [
+      "left unrouted: S-07, S-10, S-16"
+    ]
+  }
+}

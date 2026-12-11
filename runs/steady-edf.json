@@ -1,0 +1,71 @@
+{
+  "format": "agent-task-env/trajectory/v1",
+  "instance": "steady",
+  "policy": "edf",
+  "actions": [
+    {
+      "ticket": "T-006",
+      "queue": "billing"
+    },
+    {
+      "ticket": "T-003",
+      "queue": "general"
+    },
+    {
+      "ticket": "T-001",
+      "queue": "technical"
+    },
+    {
+      "ticket": "T-009",
+      "queue": "billing"
+    },
+    {
+      "ticket": "T-005",
+      "queue": "technical"
+    },
+    {
+      "ticket": "T-011",
+      "queue": "billing"
+    },
+    {
+      "ticket": "T-002",
+      "queue": "general"
+    },
+    {
+      "ticket": "T-008",
+      "queue": "general"
+    },
+    {
+      "ticket": "T-012",
+      "queue": "technical"
+    },
+    {
+      "ticket": "T-007",
+      "queue": "billing"
+    },
+    {
+      "ticket": "T-004",
+      "queue": "technical"
+    },
+    {
+      "ticket": "T-010",
+      "queue": "technical"
+    }
+  ],
+  "report": {
+    "score": 100,
+    "sla_breaches": 0,
+    "lateness_hours": 0,
+    "unrouted": 0,
+    "inversions": 0,
+    "makespan": 7,
+    "queue_load": {
+      "billing": 7,
+      "technical": 7,
+      "general": 7
+    },
+    "notes": [
+      "clean run: every ticket routed, every SLA met, no inversions"
+    ]
+  }
+}
