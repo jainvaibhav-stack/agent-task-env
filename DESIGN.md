@@ -60,8 +60,17 @@ The ratios are the design decision. The scale is not: the first weights were thr
 
 **What the win means and does not.** The planner optimizes the scorer, so beating a rule-based policy on that scorer is expected. The interesting numbers are the size of the gap, the cost per instance, and the fact that its worst instance is far better than EDF's worst, which suggests the rule collapses on specific shapes rather than being uniformly a bit worse.
 
+## The demo page
+
+**Generated, never hand-written.** The schedules and scores in the page come from running the real policies and the real scorer. A second implementation of the scoring logic in JavaScript would have been more interactive and would eventually have disagreed with the Python, silently. The browser only animates what Python computed, and a test fails the build when the checked-in page stops matching a fresh render.
+
+**One file, no network.** No fonts, no CDN, no framework. It opens from a cloned repository by double-clicking it, which is the lowest possible bar for a stranger.
+
+**Static timeline rather than an animation.** Time runs left to right, each queue is a row, a block is a ticket, colour is SLA status. That is readable in one glance, and the optional playback is a small extra rather than the only way to see anything.
+
 ## Alternatives I considered and dropped
 
+- **A web app with a backend.** It would have let a stranger submit their own schedule, and it would have needed hosting, a server, and someone to keep it running. A generated static page is the honest version of the same idea at this stage.
 - **A gridworld.** Easier to visualise, but the scoring would have been distance and steps, and I would have learned nothing about task specification.
 - **Random instance generation from day one.** Tempting, and it hides the real problem: I could not say what makes an instance hard. Fixed instances first, generator later, once load and deadline tightness were the knobs I actually wanted. That is what day three added.
 - **A language model in the loop.** Not yet. The environment had to be worth putting a model into, and a model would have masked whether the scorer was measuring anything. The baselines had to disagree with each other first, and the planner now sets the bar a model would have to beat.

@@ -24,6 +24,20 @@ python3 -m unittest discover -s tests -t .
 
 With no subcommand, `run` is assumed, so the shortest form still works.
 
+## See it without installing anything
+
+`demo/index.html` is a single self-contained page: no network, no build step, no dependencies. Open it in a browser, or see it hosted at https://jainvaibhav-stack.github.io/agent-task-env/ once Pages is switched on for the repository.
+
+It shows every policy's real schedule for the three instances as a timeline per queue, green where the SLA was met and red where it was missed, with the unrouted tickets named. Press "Replay the day" to watch the queues fill up.
+
+The page is generated, not hand-written:
+
+```
+python3 -m agent_task_env demo --out demo/index.html
+```
+
+Nothing in the browser recomputes a score. The schedules and scores are computed by the Python code and rendered into the page, and a test fails if the checked-in page stops matching a fresh render, so the demo cannot drift away from what the code actually does.
+
 ## What is in the box
 
 - `agent_task_env/models.py` — `Ticket`, `Queue`, `Instance`. A ticket has a severity, an effort in hours, and an SLA deadline (an hour of the day). A queue has a capacity (the hour at which it stops working).
@@ -37,6 +51,8 @@ With no subcommand, `run` is assumed, so the shortest form still works.
 - `agent_task_env/trajectory.py` — a recorded run: instance, actions in order, and the report the scorer produced. Replaying the actions must reproduce the report exactly.
 - `agent_task_env/evaluate.py` — the gate. A stored run fails if it cannot be replayed, if its stored report disagrees with a fresh replay, or if it scores below the floor.
 - `runs/` — the checked-in baseline runs that CI gates.
+- `agent_task_env/render.py` — writes the demo page from real runs.
+- `demo/index.html` — the generated page, checked in so Pages can serve it.
 
 ## The instances
 

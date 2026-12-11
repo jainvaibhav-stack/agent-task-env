@@ -55,3 +55,17 @@ What broke:
 How I tested it: 61 tests. New coverage for clone independence, planner determinism, feasibility of every plan it emits, that its actions replay cleanly into a fresh environment, that it beats EDF on the generated instance, that it is never worse than EDF on ten seeds, and that its mean is better.
 
 What I would change: width three is a guess. The honest next experiment is sweeping width and load together to find where planning stops paying for itself, which is a more useful thing to know than one more instance of it winning.
+
+## 2026-12-11 — day 5: a page a stranger can open
+
+What I built: a renderer that turns real runs into one self-contained HTML page, a `demo` command, the generated page checked in, a Pages workflow, and a drift test.
+
+What broke:
+
+1. **Every policy was labelled "best" on the instance where they all tie.** The badge fired whenever a policy matched the top score, and on `steady` three of them do. A label that appears three times is noise, so it now only appears when one policy is strictly best. With a single policy in the page it appears not at all, because being the only entry is not an achievement.
+2. **The first page opened showing almost nothing.** Playback started at hour zero, which dimmed every block that had not started yet, so a stranger's first impression was a wall of grey. It now opens at the end of the day, fully drawn, and the button replays from the start.
+3. **Queue labels were cut off.** A 34px column cannot hold "technical". Widened, and the hour axis moved to match.
+
+How I tested it: 70 tests. New coverage that the page is a complete document, that rendering twice gives identical bytes, that every real score and every real ticket appears in the markup, that the page references nothing external except the repository link, that the horizon comes from the instance rather than a constant, and that the checked-in page still matches a fresh render.
+
+What I would change: the page is a screenshot of a comparison, not a tool. The version worth having later lets someone drag a schedule and see the score change, and that needs the scorer in the browser, which is exactly the drift risk I avoided today. If it happens, it should happen once, with the Python scorer generating test vectors that the browser version must match.
