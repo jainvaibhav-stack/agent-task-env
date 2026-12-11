@@ -26,6 +26,16 @@ That is a scheduling problem with a human-shaped interface. Small enough to reas
 
 **Worst-first is shipped as a policy, not hidden in a test.** `latest_deadline_first` exists so the scorer's discrimination is visible in one command rather than asserted in a comment. If a change to the scorer ever makes worst-first score well, that is a bug and it shows up immediately.
 
+## The trajectory format and the gate
+
+**Actions are stored, not outcomes.** A file holds the instance name and the ordered list of ticket-to-queue decisions, plus the report the scorer produced. Storing the decisions means the file can be replayed from scratch, so a later change to the scorer or the environment shows up as a disagreement instead of passing silently. Storing only the score would have been smaller and useless.
+
+**Verification is replay, not trust.** `verify` re-runs the actions and compares every counter. A hand-edited score fails, a dropped action fails, a duplicated action fails at replay because the environment rejects it. The environment's rejection rules do the integrity work here, which is why they had to be strict in the first place.
+
+**The floor is a number in CI, not a policy.** `--min-score 40` is the weakest run currently in the repository, rounded to the nearest defensible number. It is a regression floor, not a target: it stops a change from making the recorded runs worse without anyone noticing, and it says nothing about what a good score is.
+
+**No signatures, no hashes.** The gate answers "is this file internally consistent and good enough", not "who made it". Signing would add key management for a threat nobody here faces.
+
 ## Alternatives I considered and dropped
 
 - **A gridworld.** Easier to visualise, but the scoring would have been distance and steps, and I would have learned nothing about task specification.
@@ -37,5 +47,6 @@ That is a scheduling problem with a human-shaped interface. Small enough to reas
 - If the queues were not comparable in effort (a billing hour costing more than a technical hour), a single capacity number would be a lie.
 - If tickets had dependencies, the whole ordering story changes and inversions stop being a useful signal.
 - If the day had shift boundaries, absolute capacity hours would need to become intervals.
+- If the scorer's weights change, every recorded run becomes stale at once. That is intended, and it is also the reason the floor is low: the gate should catch regressions, not force a rewrite of the baselines every time a weight is tuned.
 
 None of those are true in the two shipped instances, and all three are the next things to break on purpose.
