@@ -4,6 +4,7 @@
     python3 -m agent_task_env run --instance surge --policy edf
     python3 -m agent_task_env record --instance surge --policy edf --out runs/surge-edf.json
     python3 -m agent_task_env eval runs/*.json --min-score 40
+    python3 -m agent_task_env sweep --seeds 20
 
 With no subcommand the first form is assumed, so the plain run stays short.
 """
@@ -15,7 +16,7 @@ import json
 import sys
 from typing import List, Optional
 
-from . import data, evaluate, policies, trajectory
+from . import benchmark, data, evaluate, policies, trajectory
 from .env import TicketQueueEnv
 from .scoring import score
 
@@ -109,6 +110,38 @@ def cmd_eval(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     return 0 if evaluate.passed(results) else 1
 
 
+def cmd_sweep(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    try:
+        seeds = benchmark.seed_range(args.seeds, args.start)
+        summaries = benchmark.sweep(
+            seeds,
+            tickets=args.tickets,
+            queues=args.queues,
+            horizon=args.horizon,
+            load=args.load,
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
+        return 2
+
+    if args.json:
+        print(json.dumps([s.as_dict() for s in summaries], indent=2))
+        return 0
+
+    print(
+        f"{len(seeds)} generated instances  tickets {args.tickets}  queues {args.queues}  "
+        f"horizon {args.horizon}h  load {args.load:g}  seeds {seeds[0]}-{seeds[-1]}"
+    )
+    print()
+    print(f"{'policy':<24}{'mean':>7}{'median':>8}{'best':>6}{'worst':>7}{'wins':>6}")
+    for summary in summaries:
+        print(
+            f"{summary.policy:<24}{summary.mean:>7}{summary.median:>8.1f}"
+            f"{summary.best:>6}{summary.worst:>7}{summary.wins:>6}"
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agent-task-env", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -132,6 +165,16 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--min-score", type=int, default=0, help="lowest acceptable score")
     ev.add_argument("--json", action="store_true", help="machine readable output")
     ev.set_defaults(func=cmd_eval)
+
+    sweep = sub.add_parser("sweep", help="compare policies across generated instances")
+    sweep.add_argument("--seeds", type=int, default=20, help="how many instances to generate")
+    sweep.add_argument("--start", type=int, default=1, help="first seed")
+    sweep.add_argument("--tickets", type=int, default=16)
+    sweep.add_argument("--queues", type=int, default=3)
+    sweep.add_argument("--horizon", type=int, default=8, help="hours each queue works")
+    sweep.add_argument("--load", type=float, default=1.35, help="effort divided by capacity")
+    sweep.add_argument("--json", action="store_true", help="machine readable output")
+    sweep.set_defaults(func=cmd_sweep)
 
     return parser
 
