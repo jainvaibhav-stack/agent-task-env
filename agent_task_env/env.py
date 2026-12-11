@@ -69,6 +69,18 @@ class TicketQueueEnv:
         self._queue_free: Dict[str, int] = {q.id: 0 for q in self.instance.queues}
         return self.observation()
 
+    def clone(self) -> "TicketQueueEnv":
+        """A copy that can be stepped without touching this one.
+
+        Planners need to try an action, look at the consequence and throw it
+        away. Copying state is cheaper to reason about than undoing a step.
+        """
+        other = TicketQueueEnv(self.instance)
+        other.assignments = list(self.assignments)
+        other._assigned = set(self._assigned)
+        other._queue_free = dict(self._queue_free)
+        return other
+
     # -- reading state -----------------------------------------------------
     def observation(self) -> Observation:
         return Observation(

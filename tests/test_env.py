@@ -61,6 +61,14 @@ class EnvironmentTest(unittest.TestCase):
         self.assertIn("capacity", result.reason)
         self.assertEqual([], env.feasible_queues(env.ticket("B")))
 
+    def test_clone_is_independent_of_its_parent(self):
+        clone = self.env.clone()
+        self.assertTrue(clone.step("T-006", "billing").ok)
+        self.assertEqual(1, len(clone.assignments))
+        self.assertEqual(0, len(self.env.assignments))
+        self.assertEqual(1, clone.queue_free_at("billing"))
+        self.assertEqual(0, self.env.queue_free_at("billing"))
+
     def test_done_only_when_every_ticket_is_routed(self):
         self.assertFalse(self.env.done)
         self.assertEqual(0, self.env.observation().routed)
