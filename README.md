@@ -17,6 +17,7 @@ python3 -m agent_task_env run --instance surge --policy edf
 python3 -m agent_task_env run --instance surge --policy all --json
 python3 -m agent_task_env record --instance surge --policy edf --out runs/surge-edf.json
 python3 -m agent_task_env eval runs/*.json --min-score 50
+python3 -m agent_task_env run --instance hard --policy beam
 python3 -m agent_task_env sweep --seeds 20
 python3 -m unittest discover -s tests -t .
 ```
@@ -29,6 +30,7 @@ With no subcommand, `run` is assumed, so the shortest form still works.
 - `agent_task_env/env.py` — `TicketQueueEnv`. The agent routes one ticket to one queue per step. A queue works through its tickets back to back, so the order inside a queue decides who starts first. Impossible moves (duplicate, unknown ticket, overflowing a queue) are rejected and change nothing.
 - `agent_task_env/scoring.py` — `score(instance, assignments)`. Three things cost points: a ticket left unrouted (20), an hour past an SLA (8), a priority inversion (2). Nothing in the scorer looks at how the run was produced.
 - `agent_task_env/policies.py` — earliest deadline first, severity first, and worst first (loosest deadline out the door first, kept as the control).
+- `agent_task_env/planner.py` — a beam search that keeps a few partial plans alive, scores each by finishing the rest greedily, and keeps the plan that actually scored best.
 - `agent_task_env/data.py` — the fixed instances, described below. Every ticket is invented.
 - `agent_task_env/generator.py` — seeded instances, so a comparison can run over twenty of them instead of two.
 - `agent_task_env/benchmark.py` — a sweep: every policy on every seed, aggregated.
@@ -46,11 +48,11 @@ With no subcommand, `run` is assumed, so the shortest form still works.
 
 Current scores:
 
-| instance | edf | severity | latest-deadline-first |
-| --- | --- | --- | --- |
-| `steady` | 100 | 100 | 45 |
-| `surge` | 70 | 53 | 30 |
-| `hard` | 52 | 33 | 12 |
+| instance | edf | severity | latest-deadline-first | beam |
+| --- | --- | --- | --- | --- |
+| `steady` | 100 | 100 | 45 | 100 |
+| `surge` | 70 | 53 | 30 | 80 |
+| `hard` | 52 | 33 | 12 | 65 |
 
 On `surge`, earliest deadline first drops the three loosest tickets and keeps every SLA it committed to. Severity first spends its capacity on old high-severity tickets and drops four, including one that was still comfortably inside its SLA. Worst first is there to prove the scorer has teeth.
 
@@ -64,12 +66,21 @@ python3 -m agent_task_env sweep --seeds 20
 
 ```
 policy                     mean  median  best  worst  wins
-edf                        44.8    46.0    66      4    19
-severity                   19.4    16.5    60      0     1
+beam                       55.5    56.5    68     40    20
+edf                        44.8    46.0    66      4     6
+severity                   19.4    16.5    60      0     0
 latest-deadline-first       3.5     0.0    23      0     0
 ```
 
-Earliest deadline first wins nineteen of twenty. Severity first has one lucky instance in it, where it beat EDF, which is exactly the reason a single instance is not evidence. Worst first never wins.
+`wins` counts every policy that was (joint) best on an instance, so the column adds up to more than twenty when policies tie.
+
+The planner beats earliest deadline first on fourteen of twenty, ties on six, and is never worse. Its worst instance is 40, where EDF's worst is 4: the gain is not only on average, it is mostly on the instances where the rule-based approach collapses.
+
+## The planner, and what its win means
+
+The beam search tries actions, keeps the best few partial plans, and finishes each one greedily to estimate it. The objective it optimizes is the scorer.
+
+That makes the comparison worth stating precisely: beating EDF is not a discovery, because the planner optimizes the exact function the comparison measures. What the numbers show is the size of the gap (44.8 to 55.5 across twenty instances), the cost (about 0.08 seconds per instance), and where the gap comes from. It does not show that planning is smarter than a rule in general, and it does not guarantee the planner is never worse: it was never worse on these twenty, which is not the same thing.
 
 The same command with `--seeds 5` or `--load 1.0` or `--tickets 24` regenerates everything; the numbers above are reproducible from the seeds alone.
 
@@ -87,7 +98,7 @@ Three things make a file fail:
 - it is dishonest: a stored counter or score differs from a fresh replay
 - it is too weak: the score is under the floor, which is 50 in CI
 
-There are three recorded runs, one per instance, and the gate caught a real regression on day three: rebasing the scorer's weights changed every score, and all three files failed until they were re-recorded. That is the gate earning its place rather than being decoration.
+There are five recorded runs: EDF on each of the three instances, and the planner on `surge` and `hard`. The gate caught a real regression on day three: rebasing the scorer's weights changed every score, and the recorded runs failed until they were re-recorded. That is the gate earning its place rather than being decoration.
 
 CI runs this on every push, so changing the scorer or the environment immediately shows which recorded runs are now stale or worse. That is the point: the numbers cannot quietly drift.
 
@@ -100,7 +111,7 @@ I am learning agent engineering by building one harness and growing it, rather t
 - Single day, no release times, no skills matching. A ticket can go to any queue. Generated instances inherit all of that.
 - The scorer is a weighted sum with hand-picked weights, not a learned reward. The weights are constants at the top of `scoring.py`, they have been rebased once already, and they are arguable.
 - The sweep compares three scripted policies. It says nothing about how a language model would do, and it is not a leaderboard.
-- Three scripted baselines is not a benchmark. There is no claim here about how any model performs.
+- Three scripted baselines and one planner is not a benchmark. There is no claim here about how a language model performs.
 - The gate checks replay and a score floor. It does not sign files or prove who produced them, so a determined person could record a run honestly and still cherry-pick which runs to commit.
 - The instances are tiny on purpose. If a policy cannot do the right thing on twelve tickets, a bigger instance will not tell you anything useful.
 

@@ -41,3 +41,17 @@ What broke, and this is the important one:
 How I tested it: 52 tests. New coverage for generator determinism, parameter validation, the hardness numbers, the fixed-seed `hard` instance, sweep reproducibility, that every seed is won by exactly one policy on average, and that EDF's mean beats the other two across ten seeds.
 
 What I would change: the load parameter is the only difficulty knob I trust. Deadline tightness is currently whatever the seed gives, and the one instance where severity-first beat EDF is probably a deadline-tightness accident rather than a real strength. Making that a parameter, and sweeping it, is the honest next experiment.
+
+## 2026-12-11 — day 4: the planner, and the projection that tied itself to death
+
+What I built: an environment `clone`, a beam-search planner, a registry so the planner is a policy like any other, two more recorded runs, and tests that hold the claim up.
+
+What broke:
+
+1. **The first planner was worse than the rule it was supposed to beat.** Step-by-step look-ahead: try every legal action, finish it with EDF, take the best projected score. On `steady` it scored 90 against EDF's 100. The reason was not subtle once I printed the projections: every action projected 100, because EDF can clean up almost any opening move on a roomy instance. With all options tied, the choice was arbitrary, and one arbitrary path ended with a ticket that fitted nowhere. A saturated estimate is worse than no estimate, because it looks like information.
+2. **The fix was to judge plans, not moves.** The beam now keeps whole partial plans, expands them level by level, and picks the final plan by the score it actually achieved. On the same instances it ties EDF at 100 on `steady` and beats it 80 to 70 on `surge` and 65 to 52 on `hard`.
+3. **A tie-break statistic misled me for a minute.** `wins` counted every policy that was jointly best, so with ties it added up to more than the number of seeds. The number was right and the reading was wrong. Fixed the test to say what it means and the README to explain the column, rather than changing the metric to look tidier.
+
+How I tested it: 61 tests. New coverage for clone independence, planner determinism, feasibility of every plan it emits, that its actions replay cleanly into a fresh environment, that it beats EDF on the generated instance, that it is never worse than EDF on ten seeds, and that its mean is better.
+
+What I would change: width three is a guess. The honest next experiment is sweeping width and load together to find where planning stops paying for itself, which is a more useful thing to know than one more instance of it winning.

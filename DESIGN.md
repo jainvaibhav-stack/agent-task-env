@@ -50,11 +50,21 @@ The ratios are the design decision. The scale is not: the first weights were thr
 
 **What the sweep does not prove.** Three scripted policies is not a benchmark, and the fact that EDF beats severity-first says nothing about a language model. It says the harness discriminates, which is the precondition for putting a model in it.
 
+## The planner
+
+**Beam over full plans, not one move at a time.** The first version chose one action per step: try every legal action, finish each with EDF, take the best. On `steady` it scored 90 where EDF scored 100, because every action's projection tied at 100, so the choice among them was arbitrary and it eventually walked into a state where the last ticket fitted nowhere. A projection that saturates carries no signal. The version that shipped keeps whole partial plans, expands them level by level, and at the end picks by the score the plan actually achieved rather than by its estimate.
+
+**The estimate is a greedy completion.** Every partial plan is finished with EDF and scored, which is cheap and uses the same scorer as the gate. A learned value function would be a different project.
+
+**Width three.** Wide enough to keep an alternative alive when the greedy completion is misleading, narrow enough that twenty instances take under two seconds. Wider beams are a knob, not a claim: nothing here says width three is optimal.
+
+**What the win means and does not.** The planner optimizes the scorer, so beating a rule-based policy on that scorer is expected. The interesting numbers are the size of the gap, the cost per instance, and the fact that its worst instance is far better than EDF's worst, which suggests the rule collapses on specific shapes rather than being uniformly a bit worse.
+
 ## Alternatives I considered and dropped
 
 - **A gridworld.** Easier to visualise, but the scoring would have been distance and steps, and I would have learned nothing about task specification.
 - **Random instance generation from day one.** Tempting, and it hides the real problem: I could not say what makes an instance hard. Fixed instances first, generator later, once load and deadline tightness were the knobs I actually wanted. That is what day three added.
-- **A language model in the loop.** Not yet. The environment has to be worth putting a model into, and a model would have masked whether the scorer was measuring anything. The baselines had to disagree with each other first.
+- **A language model in the loop.** Not yet. The environment had to be worth putting a model into, and a model would have masked whether the scorer was measuring anything. The baselines had to disagree with each other first, and the planner now sets the bar a model would have to beat.
 
 ## What would make this wrong
 
