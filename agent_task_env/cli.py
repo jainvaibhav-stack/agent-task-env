@@ -5,6 +5,7 @@
     python3 -m agent_task_env record --instance surge --policy edf --out runs/surge-edf.json
     python3 -m agent_task_env eval runs/*.json --min-score 40
     python3 -m agent_task_env sweep --seeds 20
+    python3 -m agent_task_env demo --out demo/index.html
 
 With no subcommand the first form is assumed, so the plain run stays short.
 """
@@ -16,7 +17,7 @@ import json
 import sys
 from typing import List, Optional
 
-from . import benchmark, data, evaluate, policies, registry, trajectory
+from . import benchmark, data, evaluate, policies, registry, render, trajectory
 from .env import TicketQueueEnv
 from .scoring import score
 
@@ -142,6 +143,25 @@ def cmd_sweep(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     return 0
 
 
+def cmd_demo(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    names = registry.names() if args.policy == "all" else args.policy.split(",")
+    for name in names:
+        _check_policy(parser, name)
+
+    try:
+        instances = [data.get(name.strip()) for name in args.instances.split(",")]
+    except KeyError as exc:
+        parser.error(str(exc))
+        return 2
+
+    path = render.write(args.out, instances, names)
+    if args.json:
+        print(json.dumps({"path": str(path), "bytes": path.stat().st_size}, indent=2))
+    else:
+        print(f"wrote {path}  ({path.stat().st_size} bytes, {len(instances)} instances, {len(names)} policies)")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agent-task-env", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -175,6 +195,13 @@ def build_parser() -> argparse.ArgumentParser:
     sweep.add_argument("--load", type=float, default=1.35, help="effort divided by capacity")
     sweep.add_argument("--json", action="store_true", help="machine readable output")
     sweep.set_defaults(func=cmd_sweep)
+
+    demo = sub.add_parser("demo", help="write a self-contained HTML page of real runs")
+    demo.add_argument("--out", default="demo/index.html", help="where to write the page")
+    demo.add_argument("--instances", default="steady,surge,hard", help="comma separated instance names")
+    demo.add_argument("--policy", default="all", help="a policy name, a comma separated list, or 'all'")
+    demo.add_argument("--json", action="store_true", help="machine readable output")
+    demo.set_defaults(func=cmd_demo)
 
     return parser
 

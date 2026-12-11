@@ -42,6 +42,14 @@ class CliTest(unittest.TestCase):
         self.assertEqual(1, code)
         self.assertIn("FAIL", output)
 
+    def test_demo_writes_a_page(self):
+        out = self.dir / "demo.html"
+        code, output = self._quiet(["demo", "--out", str(out), "--instances", "steady",
+                                    "--policy", "edf"])
+        self.assertEqual(0, code, msg=output)
+        self.assertTrue(out.exists())
+        self.assertTrue(out.read_text(encoding="utf-8").startswith("<!doctype html>"))
+
     def test_json_output_is_parseable(self):
         import json
 
