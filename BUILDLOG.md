@@ -27,3 +27,17 @@ What broke:
 How I tested it: 39 tests. The new ones cover a record-read round trip, replay reproducing the exact schedule, a tampered score being caught, a missing action changing the result, a duplicate action being refused at replay, an unknown instance and a wrong format being refused, a missing file and malformed JSON being refused, the gate passing above the floor and failing below it, and the CLI returning the right exit code for both.
 
 What I would change: the floor of 40 is the weakest run I have, which is not the same as a defensible bar. Once there is a harder instance, the floor should be set from what a good policy actually achieves on it, not from whatever currently passes.
+
+## 2026-12-11 — day 3: generated instances, and the scorer that could not cope
+
+What I built: a seeded instance generator with explicit parameters, a `hard` instance generated from a fixed seed, a sweep that compares every policy across twenty seeds, and the third recorded run in the gate.
+
+What broke, and this is the important one:
+
+1. **The score saturated exactly where the comparison mattered.** The generator's first run produced scores of 16, 0 and 0 on a loaded instance. Nothing was wrong with the policies: the old weights charged 20 points per unrouted ticket, and at a load of 1.35 no policy can route every ticket, so everyone started 60 to 80 points down and bottomed out at zero. The score had stopped telling good routing from bad. Rebased the weights by a factor of three, kept the ratios, added the raw penalty to the report so the components stay visible. Every recorded run then failed the gate, which is the gate doing its job, so all three were re-recorded and the floor was raised from 40 to 50.
+2. **The generator accepted impossible parameters and then failed obscurely.** Asking for eight tickets with a default load of 1.35 means 32 hours of work in at most 24 hours of capacity. The first version produced a malformed instance. It now raises with the arithmetic in the message, and a test covers it.
+3. **A test was pinned to a number that no longer meant what it did.** The clamp test asserted that worst-first scored zero on `steady`, which was true only under the old weights. Rewritten to build a deliberately hopeless instance instead of borrowing one whose score depends on a weight I might tune again.
+
+How I tested it: 52 tests. New coverage for generator determinism, parameter validation, the hardness numbers, the fixed-seed `hard` instance, sweep reproducibility, that every seed is won by exactly one policy on average, and that EDF's mean beats the other two across ten seeds.
+
+What I would change: the load parameter is the only difficulty knob I trust. Deadline tightness is currently whatever the seed gives, and the one instance where severity-first beat EDF is probably a deadline-tightness accident rather than a real strength. Making that a parameter, and sweeping it, is the honest next experiment.

@@ -18,7 +18,9 @@ That is a scheduling problem with a human-shaped interface. Small enough to reas
 
 **Infeasible moves are rejected, not penalised.** A rejected action leaves the state untouched and returns a reason. This keeps the environment a pure function of the accepted action sequence, which is what makes runs reproducible and the scorer simple. The cost: an agent can loop on a rejected action without penalty. That is a real limitation, and the fix is a step budget in the wrapper, not a change here.
 
-**The scorer is a weighted sum with three terms.** Unrouted work costs most (20), because work that never happened is worse than work that happened late. Lateness costs 8 an hour. An inversion costs 2, because it is a leading indicator: an inversion is a ticket that will be late if the queue is busy, and it is cheap to detect without waiting for the queue to actually run.
+**The scorer is a weighted sum with three terms.** Unrouted work costs most (10), because work that never happened is worse than work that happened late. Lateness costs 4 an hour. An inversion costs 1, because it is a leading indicator: an inversion is a ticket that will be late if the queue is busy, and it is cheap to detect without waiting for the queue to actually run.
+
+The ratios are the design decision. The scale is not: the first weights were three times heavier and the generator showed why that fails. On an instance 35% over capacity, four tickets cannot be routed by anyone, which is 80 points under the old weights before a single SLA is missed. Every policy scored zero, so the score stopped separating good routing from bad exactly where the comparison mattered most. The weights were rebased by a factor of three, the clamp stayed, and a raw `penalty` is now in the report so the components are visible even when the score bottoms out.
 
 **Inversions are counted per pair inside a queue.** For every pair of tickets in the same queue where the later-dispatched one has the tighter deadline, that is one inversion. This is deliberately local: it does not care about other queues, and it does not try to model fairness. It catches the specific mistake of pushing a loose ticket ahead of a tight one.
 
@@ -36,10 +38,22 @@ That is a scheduling problem with a human-shaped interface. Small enough to reas
 
 **No signatures, no hashes.** The gate answers "is this file internally consistent and good enough", not "who made it". Signing would add key management for a threat nobody here faces.
 
+## The generator and the sweep
+
+**Seeded, not random.** `generate(seed, ...)` returns the same instance for the same seed and parameters, which is what lets a generated instance be recorded in a trajectory and replayed months later. An unseeded generator would have made the gate unable to verify anything it did not just produce.
+
+**Parameters are explicit and validated.** Tickets, queues, horizon and load, where load is total effort divided by total capacity. Impossible combinations raise immediately with the numbers in the message: asking for 32 hours of work over 8 tickets of at most 3 hours each is a caller error, not something to silently reshape.
+
+**Load above 1.0 on purpose.** The default is 1.35, so the day cannot hold the work and every policy has to give something up. That is the regime where ordering decisions have consequences. At a load of 0.7 every reasonable policy ties, which teaches nothing.
+
+**The sweep reports mean, median, best, worst and wins.** Mean alone hides a policy that wins big on a few instances and collapses on the rest. Wins alone hides how badly it loses. All five together make the claim checkable: earliest deadline first wins nineteen of twenty and never scores worse than 4.
+
+**What the sweep does not prove.** Three scripted policies is not a benchmark, and the fact that EDF beats severity-first says nothing about a language model. It says the harness discriminates, which is the precondition for putting a model in it.
+
 ## Alternatives I considered and dropped
 
 - **A gridworld.** Easier to visualise, but the scoring would have been distance and steps, and I would have learned nothing about task specification.
-- **Random instance generation from day one.** Tempting, and it hides the real problem: I cannot yet say what makes an instance hard. Fixed instances first, generator later, once I know which knob matters.
+- **Random instance generation from day one.** Tempting, and it hides the real problem: I could not say what makes an instance hard. Fixed instances first, generator later, once load and deadline tightness were the knobs I actually wanted. That is what day three added.
 - **A language model in the loop.** Not yet. The environment has to be worth putting a model into, and a model would have masked whether the scorer was measuring anything. The baselines had to disagree with each other first.
 
 ## What would make this wrong
