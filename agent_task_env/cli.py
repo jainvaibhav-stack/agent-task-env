@@ -1,12 +1,21 @@
-"""Command line entry point: run one policy, or compare all of them."""
+"""Command line entry point.
+
+    python3 -m agent_task_env --instance steady --policy all
+    python3 -m agent_task_env run --instance surge --policy edf
+    python3 -m agent_task_env record --instance surge --policy edf --out runs/surge-edf.json
+    python3 -m agent_task_env eval runs/*.json --min-score 40
+
+With no subcommand the first form is assumed, so the plain run stays short.
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
-from typing import List
+import sys
+from typing import List, Optional
 
-from . import data, policies
+from . import data, evaluate, policies, trajectory
 from .env import TicketQueueEnv
 from .scoring import score
 
@@ -32,18 +41,16 @@ def _report(instance_name: str, policy_name: str, env: TicketQueueEnv) -> dict:
     }
 
 
-def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="agent-task-env", description=__doc__)
-    parser.add_argument("--instance", default="steady", choices=sorted(data.INSTANCES))
-    parser.add_argument("--policy", default="all", help="a policy name, or 'all' to compare")
-    parser.add_argument("--json", action="store_true", help="machine readable output")
-    args = parser.parse_args(argv)
+def _check_policy(parser: argparse.ArgumentParser, name: str) -> None:
+    if name not in policies.POLICIES:
+        parser.error(f"unknown policy {name!r}, choose from {sorted(policies.POLICIES)}")
 
+
+def cmd_run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     instance = data.get(args.instance)
     names = sorted(policies.POLICIES) if args.policy == "all" else [args.policy]
     for name in names:
-        if name not in policies.POLICIES:
-            parser.error(f"unknown policy {name!r}, choose from {sorted(policies.POLICIES)}")
+        _check_policy(parser, name)
 
     results = []
     for name in names:
@@ -76,6 +83,66 @@ def main(argv: List[str] | None = None) -> int:
         best = max(results, key=lambda r: r[2]["score"])
         print(f"best on this instance: {best[0]} ({best[2]['score']})")
     return 0
+
+
+def cmd_record(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    _check_policy(parser, args.policy)
+    record = trajectory.build(args.instance, args.policy)
+    path = trajectory.write(record, args.out)
+    if args.json:
+        print(json.dumps({"path": str(path), **record.to_dict()}, indent=2))
+    else:
+        print(f"wrote {path}  ({len(record.actions)} actions, score {record.report['score']})")
+    return 0
+
+
+def cmd_eval(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    results = evaluate.gate(args.paths, min_score=args.min_score)
+    if args.json:
+        print(json.dumps([r.as_dict() for r in results], indent=2))
+    else:
+        for result in results:
+            status = "PASS" if result.ok else "FAIL"
+            print(f"{status}  {result.path}  score {result.score}")
+            for reason in result.reasons:
+                print(f"      {reason}")
+    return 0 if evaluate.passed(results) else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="agent-task-env", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    run = sub.add_parser("run", help="run a policy and print the schedule and score")
+    run.add_argument("--instance", default="steady", choices=sorted(data.INSTANCES))
+    run.add_argument("--policy", default="all", help="a policy name, or 'all' to compare")
+    run.add_argument("--json", action="store_true", help="machine readable output")
+    run.set_defaults(func=cmd_run)
+
+    record = sub.add_parser("record", help="run a policy and save the trajectory as JSON")
+    record.add_argument("--instance", default="steady", choices=sorted(data.INSTANCES))
+    record.add_argument("--policy", default="edf")
+    record.add_argument("--out", required=True, help="path to write, e.g. runs/steady-edf.json")
+    record.add_argument("--json", action="store_true", help="print the trajectory as JSON")
+    record.set_defaults(func=cmd_record)
+
+    ev = sub.add_parser("eval", help="check stored trajectories: replayable, honest, above floor")
+    ev.add_argument("paths", nargs="+", help="trajectory files")
+    ev.add_argument("--min-score", type=int, default=0, help="lowest acceptable score")
+    ev.add_argument("--json", action="store_true", help="machine readable output")
+    ev.set_defaults(func=cmd_eval)
+
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if not raw or raw[0].startswith("-"):
+        raw = ["run"] + raw
+    parser = build_parser()
+    args = parser.parse_args(raw)
+    return args.func(args, parser)
 
 
 if __name__ == "__main__":
