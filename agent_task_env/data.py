@@ -9,12 +9,17 @@ steady: three queues with ten hours each, twelve tickets, twenty-one hours of
 surge:  the same three queues with eight hours each, sixteen tickets, and
         twenty-nine hours of work. More than the day can hold, so something has
         to be left out, and the interesting question becomes which something.
+hard:   generated from a fixed seed at a load of 1.35, so the day is 35% over
+        capacity. No scripted policy finishes it cleanly. This is the one that
+        stops the numbers being about two hand-made instances.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Dict
 
+from . import generator
 from .models import Instance, Queue, Ticket
 
 _STEADY_TICKETS = (
@@ -70,7 +75,19 @@ def surge() -> Instance:
     )
 
 
-INSTANCES: Dict[str, callable] = {"steady": steady, "surge": surge}
+HARD_SEED = 20261211
+
+
+def hard() -> Instance:
+    """A generated instance that no scripted policy finishes cleanly.
+
+    Fixed seed, so it is the same instance every time and can be recorded in a
+    trajectory like any other.
+    """
+    return replace(generator.generate(HARD_SEED), name="hard")
+
+
+INSTANCES: Dict[str, callable] = {"steady": steady, "surge": surge, "hard": hard}
 
 
 def get(name: str) -> Instance:
