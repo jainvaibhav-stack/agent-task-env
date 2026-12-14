@@ -1,0 +1,144 @@
+{
+  "name": "taskgate-slice-15",
+  "created": "2026-12-14",
+  "upstream": {
+    "repo": "https://github.com/harbor-framework/terminal-bench",
+    "release_tag": "v4.1.0",
+    "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+    "dataset": "terminal-bench/terminal-bench-cpu",
+    "dataset_version": "4.1.0",
+    "tasks_in_release": 66,
+    "tasks_cpu_only": 63
+  },
+  "selection_rule": [
+    "Start from the 66 tasks in release v4.1.0.",
+    "Drop the 3 tasks whose task.toml declares gpus = 1 in [environment], which leaves the 63 CPU-only tasks that the terminal-bench-cpu dataset also ships.",
+    "Drop any task that ships a docker compose file, so every task fits one sandbox.",
+    "Drop any task declaring more than 4 CPUs in [environment].",
+    "Group what is left by [metadata].category, take one task per subcategory in alphabetical order of subcategory then task name, and fill these quotas: Software 4, Operations 3, Science 3, Security 2, ML 1, Media 1, Hardware 1."
+  ],
+  "excluded_gpu_tasks": [
+    "fp8-rmsnorm-gemm",
+    "jax-speedrun-gpu",
+    "math-eval-grader"
+  ],
+  "tasks": [
+    {
+      "name": "photonic-waveguide-routing",
+      "category": "Software",
+      "subcategory": "Algorithms",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "data-anonymization",
+      "category": "Software",
+      "subcategory": "Data engineering",
+      "cpus": 2,
+      "memory_mb": 8192
+    },
+    {
+      "name": "mvcc-lsm-compaction",
+      "category": "Software",
+      "subcategory": "Databases",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "react-lead-form",
+      "category": "Software",
+      "subcategory": "Frontend",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "fin-saccr-rwa",
+      "category": "Operations",
+      "subcategory": "Finance",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "cargo-flight-dispatch",
+      "category": "Operations",
+      "subcategory": "Logistics",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "production-planning",
+      "category": "Operations",
+      "subcategory": "Supply chain",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "atrx-vep-crispr",
+      "category": "Science",
+      "subcategory": "Biology",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "foodstuff-beta-activity",
+      "category": "Science",
+      "subcategory": "Chemistry",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "sound-change-cascade",
+      "category": "Science",
+      "subcategory": "Linguistics",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "html-js-filter",
+      "category": "Security",
+      "subcategory": "AppSec",
+      "cpus": 2,
+      "memory_mb": 8192
+    },
+    {
+      "name": "interleaved-vigenere",
+      "category": "Security",
+      "subcategory": "Cryptography",
+      "cpus": 4,
+      "memory_mb": 4096
+    },
+    {
+      "name": "batched-eval-parity",
+      "category": "ML",
+      "subcategory": "Evaluation",
+      "cpus": 2,
+      "memory_mb": 4096
+    },
+    {
+      "name": "layout-config-recreation",
+      "category": "Media",
+      "subcategory": "Design",
+      "cpus": 2,
+      "memory_mb": 8192
+    },
+    {
+      "name": "cad-model",
+      "category": "Hardware",
+      "subcategory": "CAD",
+      "cpus": 2,
+      "memory_mb": 8192
+    }
+  ],
+  "attempts_per_task": {
+    "oracle_pass": 1,
+    "paid_run": 3
+  },
+  "planned_agent": {
+    "oracle": "harbor built-in oracle agent, free, no model tokens",
+    "paid": "one pinned scaffold, version recorded in the result file"
+  },
+  "planned_model_class": "cheap hosted model, Haiku-class, for the first paid run",
+  "cost_note": "Oracle pass: no model spend. Paid run estimate 20-40 USD in tokens for 15 tasks x 3 attempts, plus about 4 USD of sandbox compute; see /downloads/work/terminal-bench-slice.md for the arithmetic.",
+  "why_this_is_not_a_terminal_bench_score": "15 of 63 CPU tasks at v4.1.0 is a fixed slice, not the benchmark. Any number produced from it is reported as a slice number, with this manifest and the run date beside it.",
+  "changing_this_file": "Add a new file and a line in BUILDLOG.md. Do not edit the task list in place: the slice is fixed before the first run so the number stays comparable and nobody can quietly re-pick an easier set after seeing results."
+}
