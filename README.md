@@ -1,10 +1,26 @@
 # agent-task-env
 
-A small, deterministic environment for ticket routing, a scorer that says how badly a run went, and three scripted baselines to compare against. Standard library only, no API keys, no network.
+A deterministic environment for ticket routing, a scorer that says how badly a run went, and a replay gate that fails when a stored number stops matching the code. Standard library only: no API keys, no network, nothing to install.
+
+**See it running: https://jainvaibhav-stack.github.io/agent-task-env/** — every policy's real schedule for the three instances, drawn from the recorded runs. No build step.
 
 The question it answers: given more support tickets than a day can hold, which order and which queue is actually better, and by how much?
 
-## Run it
+Check it in two commands:
+
+```bash
+git clone https://github.com/jainvaibhav-stack/agent-task-env && cd agent-task-env
+python3 -m agent_task_env --instance steady --policy all    # each policy's schedule and score
+python3 -m agent_task_env eval runs/*.json --min-score 50   # replay the five stored runs
+```
+
+The first prints what each policy did and which one won. The second replays the stored runs and fails if any number disagrees with a fresh replay. That is the point of the repo: a score in a README is a claim, and `runs/` is the evidence.
+
+Who it is for: anyone testing an agent that has to decide under a deadline, and anyone who wants a small environment they can read in one sitting.
+
+`bench/` holds a pinned 15-task slice of Terminal-Bench 4.1 and the script that runs it; see `bench/README.md`. The `BUILDLOG.md` records what broke each day.
+
+## Every command
 
 ```
 python3 -m agent_task_env --instance steady --policy all
@@ -26,7 +42,7 @@ With no subcommand, `run` is assumed, so the shortest form still works.
 
 ## See it without installing anything
 
-`demo/index.html` is a single self-contained page: no network, no build step, no dependencies. Open it in a browser, or see it hosted at https://jainvaibhav-stack.github.io/agent-task-env/ once Pages is switched on for the repository.
+`demo/index.html` is a single self-contained page: no network, no build step, no dependencies. Open it in a browser, or see it hosted at https://jainvaibhav-stack.github.io/agent-task-env/, which serves `demo/` on every push to `main`.
 
 It shows every policy's real schedule for the three instances as a timeline per queue, green where the SLA was met and red where it was missed, with the unrouted tickets named. Press "Replay the day" to watch the queues fill up.
 
