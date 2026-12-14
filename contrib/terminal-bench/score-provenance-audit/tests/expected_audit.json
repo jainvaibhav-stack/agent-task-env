@@ -1,0 +1,87 @@
+{
+  "models": [
+    {
+      "name": "atlas-7b",
+      "published": 0.5775,
+      "corrected": 0.638,
+      "delta": 0.0605,
+      "causes": [
+        "DEDUPE_KEPT_FIRST"
+      ]
+    },
+    {
+      "name": "bloom-3b",
+      "published": 0.4255,
+      "corrected": 0.3404,
+      "delta": -0.0851,
+      "causes": [
+        "DROPPED_ERRORS",
+        "COVERAGE_IGNORED"
+      ]
+    },
+    {
+      "name": "cobalt-1b",
+      "published": 0.1234,
+      "corrected": 0.1235,
+      "delta": 0.0001,
+      "causes": [
+        "ROUNDING_MODE"
+      ]
+    },
+    {
+      "name": "delta-mini",
+      "published": 0.8033,
+      "corrected": 0.5623,
+      "delta": -0.241,
+      "causes": [
+        "DROPPED_ERRORS",
+        "COVERAGE_IGNORED"
+      ]
+    },
+    {
+      "name": "echo-13b",
+      "published": 0.565,
+      "corrected": 0.565,
+      "delta": 0.0,
+      "causes": []
+    },
+    {
+      "name": "fjord-8b",
+      "published": 0.6456,
+      "corrected": 0.6088,
+      "delta": -0.0368,
+      "causes": [
+        "DEDUPE_KEPT_FIRST",
+        "DROPPED_ERRORS"
+      ]
+    },
+    {
+      "name": "gale-4b",
+      "published": 0.565,
+      "corrected": 0.565,
+      "delta": 0.0,
+      "causes": []
+    },
+    {
+      "name": "harbor-2b",
+      "published": 0.3706,
+      "corrected": 0.3706,
+      "delta": 0.0,
+      "causes": []
+    }
+  ],
+  "ranking_corrected": [
+    "atlas-7b",
+    "fjord-8b",
+    "echo-13b",
+    "gale-4b",
+    "harbor-2b",
+    "cobalt-1b",
+    "bloom-3b",
+    "delta-mini"
+  ],
+  "insufficient_coverage": [
+    "bloom-3b",
+    "delta-mini"
+  ]
+}

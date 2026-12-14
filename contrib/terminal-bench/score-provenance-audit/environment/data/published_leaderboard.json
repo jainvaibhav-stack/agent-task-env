@@ -1,0 +1,78 @@
+{
+  "models": [
+    {
+      "name": "atlas-7b",
+      "score": 0.5775,
+      "coverage": 1.0,
+      "n_items": 40,
+      "ok_items": 40,
+      "insufficient_coverage": false
+    },
+    {
+      "name": "bloom-3b",
+      "score": 0.4255,
+      "coverage": 0.8,
+      "n_items": 40,
+      "ok_items": 32,
+      "insufficient_coverage": false
+    },
+    {
+      "name": "cobalt-1b",
+      "score": 0.1234,
+      "coverage": 1.0,
+      "n_items": 8,
+      "ok_items": 8,
+      "insufficient_coverage": false
+    },
+    {
+      "name": "delta-mini",
+      "score": 0.8033,
+      "coverage": 0.7,
+      "n_items": 40,
+      "ok_items": 28,
+      "insufficient_coverage": false
+    },
+    {
+      "name": "echo-13b",
+      "score": 0.565,
+      "coverage": 1.0,
+      "n_items": 40,
+      "ok_items": 40,
+      "insufficient_coverage": false
+    },
+    {
+      "name": "fjord-8b",
+      "score": 0.6456,
+      "coverage": 0.875,
+      "n_items": 40,
+      "ok_items": 35,
+      "insufficient_coverage": false
+    },
+    {
+      "name": "gale-4b",
+      "score": 0.565,
+      "coverage": 1.0,
+      "n_items": 40,
+      "ok_items": 40,
+      "insufficient_coverage": false
+    },
+    {
+      "name": "harbor-2b",
+      "score": 0.3706,
+      "coverage": 1.0,
+      "n_items": 40,
+      "ok_items": 40,
+      "insufficient_coverage": false
+    }
+  ],
+  "ranking": [
+    "delta-mini",
+    "fjord-8b",
+    "atlas-7b",
+    "echo-13b",
+    "gale-4b",
+    "bloom-3b",
+    "harbor-2b",
+    "cobalt-1b"
+  ]
+}
