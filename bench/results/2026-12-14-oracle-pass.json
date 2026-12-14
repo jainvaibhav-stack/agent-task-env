@@ -1,0 +1,176 @@
+{
+  "run": "oracle-pass-1",
+  "date": "2026-12-14",
+  "status": "partial",
+  "agent": "oracle",
+  "samples_per_task": 1,
+  "concurrency": 2,
+  "host": "daytona",
+  "tasks_source": "tasks checked out from harbor-framework/terminal-bench at v4.1.0, commit 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, run by local path",
+  "dataset_note": "the registry name terminal-bench/terminal-bench-cpu is not resolvable from this harbor version, so the tasks run from the pinned commit's task directories instead",
+  "command": "harbor run -p /tmp/tb/tasks -a oracle -k 1 -n 2 --env daytona -i atrx-vep-crispr -i batched-eval-parity -i cad-model -i cargo-flight-dispatch",
+  "job_id": "aeb01b98-d915-438b-b6df-3b66c44f5a69",
+  "counts": {
+    "n_completed_trials": 4,
+    "n_errored_trials": 2,
+    "n_running_trials": 2,
+    "n_pending_trials": 9,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null
+  },
+  "tasks": [
+    {
+      "task": "photonic-waveguide-routing",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "data-anonymization",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "mvcc-lsm-compaction",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "react-lead-form",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "fin-saccr-rwa",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "cargo-flight-dispatch",
+      "state": "resolved",
+      "reward": 1.0,
+      "resolved": true,
+      "error": null,
+      "error_message": null,
+      "started_at": "2026-12-14T16:05:36.655564Z",
+      "finished_at": "2026-12-14T16:06:19.811181Z"
+    },
+    {
+      "task": "production-planning",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "atrx-vep-crispr",
+      "state": "error:SandboxBuildFailedError",
+      "reward": null,
+      "resolved": false,
+      "error": "SandboxBuildFailedError",
+      "error_message": "Sandbox build failed for environment 'atrx-vep-crispr': Failed to create sandbox: Failure during waiting for sandbox to start: Sandbox d07dad6b-e250-49b2-94f1-b46e6743e37e entered error state: SandboxState.BUILD_FAILED, error reason: Image processing cancelled",
+      "started_at": "2026-12-14T16:03:45.292790Z",
+      "finished_at": "2026-12-14T16:03:47.402104Z"
+    },
+    {
+      "task": "foodstuff-beta-activity",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "sound-change-cascade",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "html-js-filter",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "interleaved-vigenere",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "batched-eval-parity",
+      "state": "resolved",
+      "reward": 1.0,
+      "resolved": true,
+      "error": null,
+      "error_message": null,
+      "started_at": "2026-12-14T16:03:45.428082Z",
+      "finished_at": "2026-12-14T16:05:36.641568Z"
+    },
+    {
+      "task": "layout-config-recreation",
+      "state": "pending",
+      "reward": null,
+      "resolved": false,
+      "error": null,
+      "error_message": null,
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "task": "cad-model",
+      "state": "error:EnvironmentStartTimeoutError",
+      "reward": null,
+      "resolved": false,
+      "error": "EnvironmentStartTimeoutError",
+      "error_message": "Environment start timed out after 600.0 seconds",
+      "started_at": "2026-12-14T16:03:47.411036Z",
+      "finished_at": "2026-12-14T16:13:48.421891Z"
+    }
+  ]
+}
