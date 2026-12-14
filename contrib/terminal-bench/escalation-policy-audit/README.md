@@ -16,4 +16,4 @@ The verifier runs the submitted `/app/triage.py` on two exports the agent never 
 
 ## Relevant experience
 
-Author to complete before submission: one to three sentences, in his own words, on the support-triage or operations work this task is drawn from.
+i'm new to building ai systems. i make small ones, keep a note of what breaks, and try to check my own work.
