@@ -16,14 +16,14 @@ harbor run -d terminal-bench/terminal-bench-cpu@4.1.0 -a oracle -k 1 -n 2 --env 
 
 Substitute `--env daytona` for `--env docker` to run on Daytona instead. `-k` is samples per task, `-n` is concurrency, `-i` includes one named task and repeats.
 
-## The one choice that is still open: where it runs
+## Where it runs: Daytona is the recommendation, pending his confirmation
 
-Both options run the same command above with a different `--env`.
+Both options run the same command above with a different `--env`. The recommendation is Daytona, and it is a recommendation rather than a decision: he has not confirmed it.
 
-1. His machine. `--env docker`, Docker already installed and running. No spend. The cost is local: about 15 to 25 GB of image pulls, and the machine is busy for an hour or two.
-2. Daytona. `--env daytona` with a `DAYTONA_API_KEY` in the environment. The account has 200 USD of free compute; this slice needs roughly 4 USD of it, so the free tier covers it. Nothing is charged, but the account and the key are his to create and approve.
+1. Daytona, recommended. `--env daytona` with a `DAYTONA_API_KEY` in the environment. The account has 200 USD of free compute; this slice needs roughly 4 USD of it, so the free tier covers it. Nothing is charged. It costs him a sign-up and a key.
+2. His machine. `--env docker`, Docker already installed and running. No spend. The cost is local: about 15 to 25 GB of image pulls, on a machine with 8 GB of memory, busy for an hour or two. That is the whole reason Daytona is the recommendation.
 
-Nothing is rented until he picks one. The oracle pass is free either way; the paid run that follows it is the part that spends money, and it waits for a separate go-ahead.
+Nothing is rented until he confirms one. The oracle pass is free either way; the paid run that follows it is the part that spends money, and it waits for a separate go-ahead.
 
 ## After the oracle pass
 
