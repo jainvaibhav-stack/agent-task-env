@@ -9,14 +9,15 @@
   "build_timeout_multiplier": 6,
   "command": "harbor run -p /tmp/tb/tasks -a oracle -k 1 -n 4 --env daytona --environment-build-timeout-multiplier 6 -i <the fifteen names in bench/slice-15.json>",
   "counts": {
-    "resolved": 12,
+    "resolved": 13,
     "not_resolved": 0,
-    "pending": 3,
+    "pending": 2,
     "total": 15
   },
   "notes": [
-    "Each outcome records the job directory it came from. A task that failed on the host in one run and passed in a later one is recorded by the passing run.",
+    "Each outcome records the job directory it came from. A task that failed on the host in one run and passed in a later one is recorded by its passing run.",
     "react-lead-form resolved with reward 1.0 while its oracle exited with code 1; the verifier graded it passed, and the exit code is recorded rather than hidden.",
+    "html-js-filter and cad-model only completed when run alone with the build timeout multiplied, which points at the hosted builder rather than the tasks.",
     "The registry name terminal-bench/terminal-bench-cpu does not resolve from this harbor version, so tasks run from the pinned commit instead."
   ],
   "tasks": [
@@ -122,13 +123,13 @@
     },
     {
       "task": "html-js-filter",
-      "state": "pending",
-      "resolved": false,
-      "reward": null,
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
       "error": null,
       "error_message": null,
-      "job_dir": null,
-      "finished_at": null
+      "job_dir": "2026-12-15__09-54-56",
+      "finished_at": "2026-12-15T04:40:30.304895Z"
     },
     {
       "task": "interleaved-vigenere",

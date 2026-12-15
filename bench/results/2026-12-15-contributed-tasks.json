@@ -1,0 +1,45 @@
+{
+  "run": "contributed-tasks-oracle",
+  "date": "2026-12-15",
+  "status": "complete",
+  "agent": "oracle",
+  "host": "daytona",
+  "tasks_source": "contrib/terminal-bench in this repository, run as a local task set",
+  "command": "harbor run -p <local dir holding the two task directories> -a oracle -k 1 -n 2 --env daytona --environment-build-timeout-multiplier 8",
+  "job_id": "2fe01051-18ad-4523-a2fd-9d0277c13519",
+  "counts": {
+    "n_completed_trials": 2,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null
+  },
+  "finished_at": "2026-12-15T10:11:44.692780",
+  "tasks": [
+    {
+      "task": "escalation-policy-audit",
+      "trial": "escalation-policy-audit__UfNWN4Z",
+      "reward": 1.0,
+      "resolved": true,
+      "error": null,
+      "error_message": null,
+      "started_at": "2026-12-15T04:39:58.821474Z",
+      "finished_at": "2026-12-15T04:41:44.690096Z"
+    },
+    {
+      "task": "score-provenance-audit",
+      "trial": "score-provenance-audit__9WTYvhy",
+      "reward": 1.0,
+      "resolved": true,
+      "error": null,
+      "error_message": null,
+      "started_at": "2026-12-15T04:39:58.850513Z",
+      "finished_at": "2026-12-15T04:40:41.619442Z"
+    }
+  ],
+  "note": "First end-to-end run of the two contributed tasks: each was built from its own Dockerfile, the oracle ran its reference solution, and a separate verifier container graded the result."
+}
