@@ -9,9 +9,9 @@
   "build_timeout_multiplier": 6,
   "command": "harbor run -p /tmp/tb/tasks -a oracle -k 1 -n 4 --env daytona --environment-build-timeout-multiplier 6 -i <the fifteen names in bench/slice-15.json>",
   "counts": {
-    "resolved": 13,
+    "resolved": 14,
     "not_resolved": 0,
-    "pending": 2,
+    "pending": 1,
     "total": 15
   },
   "notes": [
@@ -153,13 +153,13 @@
     },
     {
       "task": "layout-config-recreation",
-      "state": "pending",
-      "resolved": false,
-      "reward": null,
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
       "error": null,
       "error_message": null,
-      "job_dir": null,
-      "finished_at": null
+      "job_dir": "2026-12-15__10-13-19",
+      "finished_at": "2026-12-15T04:51:12.278684Z"
     },
     {
       "task": "cad-model",
