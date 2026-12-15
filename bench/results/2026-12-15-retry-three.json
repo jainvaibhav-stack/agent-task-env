@@ -1,0 +1,59 @@
+{
+  "run": "oracle-pass-retry",
+  "date": "2026-12-15",
+  "status": "blocked-on-image-build",
+  "host": "daytona",
+  "attempts": [
+    {
+      "job_dir": "2026-12-14__21-33-44",
+      "task": "data-anonymization",
+      "result": "never left the image build"
+    },
+    {
+      "job_dir": "2026-12-14__21-33-44",
+      "task": "cad-model",
+      "result": "EnvironmentStartTimeoutError, later resolved with a 6x build timeout"
+    },
+    {
+      "job_dir": "2026-12-15__00-21-44",
+      "task": "data-anonymization",
+      "result": "killed after 45 minutes with no build progress"
+    },
+    {
+      "job_dir": "2026-12-15__00-21-44",
+      "task": "cad-model",
+      "result": "killed after 45 minutes with no build progress"
+    },
+    {
+      "job_dir": "2026-12-15__09-20-17",
+      "task": "data-anonymization",
+      "result": "killed by a sandbox restart"
+    },
+    {
+      "job_dir": "2026-12-15__09-24-00",
+      "task": "data-anonymization",
+      "result": "20+ minutes in 'Building environment from tests/Dockerfile'"
+    },
+    {
+      "job_dir": "2026-12-15__09-24-00",
+      "task": "html-js-filter",
+      "result": "20+ minutes in 'Building environment from environment/Dockerfile'"
+    },
+    {
+      "job_dir": "2026-12-15__09-24-00",
+      "task": "layout-config-recreation",
+      "result": "20+ minutes in 'Building environment from environment/Dockerfile'"
+    }
+  ],
+  "why": {
+    "data-anonymization": "its verifier image generates a synthetic dataset at build time: 120000 subjects, 150000 accounts, 150000 orders, 80000 devices",
+    "html-js-filter": "verifier image is a prebuilt Playwright/Chromium image",
+    "layout-config-recreation": "environment image is a prebuilt Playwright/Chromium image"
+  },
+  "options": [
+    "keep retrying on Daytona, which is free but has not completed these builds across four attempts",
+    "build and run these three on a machine with Docker, where the same Dockerfiles are not subject to the hosted builder's time limits",
+    "pull the images once and run the tasks against the cached images"
+  ],
+  "note": "cad-model looked like the same failure and resolved once the build timeout was multiplied by six, so the multiplier is not the only variable; these three have not completed under it either."
+}
