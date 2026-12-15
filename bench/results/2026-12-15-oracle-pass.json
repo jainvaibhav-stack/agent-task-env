@@ -9,13 +9,14 @@
   "build_timeout_multiplier": 6,
   "command": "harbor run -p /tmp/tb/tasks -a oracle -k 1 -n 4 --env daytona --environment-build-timeout-multiplier 6 -i <the fifteen names in bench/slice-15.json>",
   "counts": {
-    "resolved": 9,
+    "resolved": 12,
     "not_resolved": 0,
-    "pending": 6,
+    "pending": 3,
     "total": 15
   },
   "notes": [
-    "Every outcome comes from its own job directory; a task that failed on the host and later passed is recorded by its passing run.",
+    "Each outcome records the job directory it came from. A task that failed on the host in one run and passed in a later one is recorded by the passing run.",
+    "react-lead-form resolved with reward 1.0 while its oracle exited with code 1; the verifier graded it passed, and the exit code is recorded rather than hidden.",
     "The registry name terminal-bench/terminal-bench-cpu does not resolve from this harbor version, so tasks run from the pinned commit instead."
   ],
   "tasks": [
@@ -51,13 +52,13 @@
     },
     {
       "task": "react-lead-form",
-      "state": "pending",
-      "resolved": false,
-      "reward": null,
-      "error": null,
-      "error_message": null,
-      "job_dir": null,
-      "finished_at": null
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": "NonZeroAgentExitCodeError",
+      "error_message": "Oracle solution exited with code 1",
+      "job_dir": "2026-12-15__09-24-00",
+      "finished_at": "2026-12-15T04:07:41.500381Z"
     },
     {
       "task": "fin-saccr-rwa",
@@ -81,13 +82,13 @@
     },
     {
       "task": "production-planning",
-      "state": "pending",
-      "resolved": false,
-      "reward": null,
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
       "error": null,
       "error_message": null,
-      "job_dir": null,
-      "finished_at": null
+      "job_dir": "2026-12-15__09-24-00",
+      "finished_at": "2026-12-15T04:04:54.567752Z"
     },
     {
       "task": "atrx-vep-crispr",
@@ -111,13 +112,13 @@
     },
     {
       "task": "sound-change-cascade",
-      "state": "pending",
-      "resolved": false,
-      "reward": null,
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
       "error": null,
       "error_message": null,
-      "job_dir": null,
-      "finished_at": null
+      "job_dir": "2026-12-15__09-24-00",
+      "finished_at": "2026-12-15T04:08:43.572071Z"
     },
     {
       "task": "html-js-filter",
