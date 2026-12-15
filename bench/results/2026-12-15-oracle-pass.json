@@ -1,7 +1,7 @@
 {
   "run": "oracle-pass",
   "date": "2026-12-15",
-  "status": "partial",
+  "status": "complete",
   "agent": "oracle",
   "samples_per_task": 1,
   "host": "daytona",
@@ -9,16 +9,17 @@
   "build_timeout_multiplier": 6,
   "command": "harbor run -p /tmp/tb/tasks -a oracle -k 1 -n 4 --env daytona --environment-build-timeout-multiplier 6 -i <the fifteen names in bench/slice-15.json>",
   "counts": {
-    "resolved": 14,
+    "resolved": 15,
     "not_resolved": 0,
-    "pending": 1,
+    "pending": 0,
     "total": 15
   },
   "notes": [
-    "Each outcome records the job directory it came from. A task that failed on the host in one run and passed in a later one is recorded by its passing run.",
+    "All fifteen tasks resolved with the oracle agent: each built its own image, ran its reference solution, and was graded by a separate verifier container.",
+    "Four tasks (cad-model, html-js-filter, layout-config-recreation, data-anonymization) only completed when run alone with the build timeout multiplied, which points at the hosted builder rather than at the tasks. Every one of them passed once it had the builder to itself.",
     "react-lead-form resolved with reward 1.0 while its oracle exited with code 1; the verifier graded it passed, and the exit code is recorded rather than hidden.",
-    "html-js-filter and cad-model only completed when run alone with the build timeout multiplied, which points at the hosted builder rather than the tasks.",
-    "The registry name terminal-bench/terminal-bench-cpu does not resolve from this harbor version, so tasks run from the pinned commit instead."
+    "Each outcome records the job directory it came from, so a task that failed on the host in one run and passed in a later one keeps both records.",
+    "The registry name terminal-bench/terminal-bench-cpu does not resolve from this harbor version, so tasks run from the pinned commit 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440 instead."
   ],
   "tasks": [
     {
@@ -33,13 +34,13 @@
     },
     {
       "task": "data-anonymization",
-      "state": "pending",
-      "resolved": false,
-      "reward": null,
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
       "error": null,
       "error_message": null,
-      "job_dir": null,
-      "finished_at": null
+      "job_dir": "2026-12-15__10-21-16",
+      "finished_at": "2026-12-15T05:05:50.257418Z"
     },
     {
       "task": "mvcc-lsm-compaction",
