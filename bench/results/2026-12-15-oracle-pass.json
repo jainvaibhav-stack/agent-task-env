@@ -1,0 +1,173 @@
+{
+  "run": "oracle-pass",
+  "date": "2026-12-15",
+  "status": "partial",
+  "agent": "oracle",
+  "samples_per_task": 1,
+  "host": "daytona",
+  "tasks_source": "task directories checked out from harbor-framework/terminal-bench v4.1.0, commit 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "build_timeout_multiplier": 6,
+  "command": "harbor run -p /tmp/tb/tasks -a oracle -k 1 -n 4 --env daytona --environment-build-timeout-multiplier 6 -i <the fifteen names in bench/slice-15.json>",
+  "counts": {
+    "resolved": 9,
+    "not_resolved": 0,
+    "pending": 6,
+    "total": 15
+  },
+  "notes": [
+    "Every outcome comes from its own job directory; a task that failed on the host and later passed is recorded by its passing run.",
+    "The registry name terminal-bench/terminal-bench-cpu does not resolve from this harbor version, so tasks run from the pinned commit instead."
+  ],
+  "tasks": [
+    {
+      "task": "photonic-waveguide-routing",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-15__09-24-00",
+      "finished_at": "2026-12-15T04:03:13.714579Z"
+    },
+    {
+      "task": "data-anonymization",
+      "state": "pending",
+      "resolved": false,
+      "reward": null,
+      "error": null,
+      "error_message": null,
+      "job_dir": null,
+      "finished_at": null
+    },
+    {
+      "task": "mvcc-lsm-compaction",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-15__09-24-00",
+      "finished_at": "2026-12-15T03:59:15.372745Z"
+    },
+    {
+      "task": "react-lead-form",
+      "state": "pending",
+      "resolved": false,
+      "reward": null,
+      "error": null,
+      "error_message": null,
+      "job_dir": null,
+      "finished_at": null
+    },
+    {
+      "task": "fin-saccr-rwa",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-15__00-21-44",
+      "finished_at": "2026-12-14T18:53:00.460451Z"
+    },
+    {
+      "task": "cargo-flight-dispatch",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-14__21-33-44",
+      "finished_at": "2026-12-14T16:06:19.811181Z"
+    },
+    {
+      "task": "production-planning",
+      "state": "pending",
+      "resolved": false,
+      "reward": null,
+      "error": null,
+      "error_message": null,
+      "job_dir": null,
+      "finished_at": null
+    },
+    {
+      "task": "atrx-vep-crispr",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-14__22-33-52",
+      "finished_at": "2026-12-14T17:07:41.362958Z"
+    },
+    {
+      "task": "foodstuff-beta-activity",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-15__00-21-44",
+      "finished_at": "2026-12-14T18:53:14.404265Z"
+    },
+    {
+      "task": "sound-change-cascade",
+      "state": "pending",
+      "resolved": false,
+      "reward": null,
+      "error": null,
+      "error_message": null,
+      "job_dir": null,
+      "finished_at": null
+    },
+    {
+      "task": "html-js-filter",
+      "state": "pending",
+      "resolved": false,
+      "reward": null,
+      "error": null,
+      "error_message": null,
+      "job_dir": null,
+      "finished_at": null
+    },
+    {
+      "task": "interleaved-vigenere",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-15__00-21-44",
+      "finished_at": "2026-12-14T18:54:42.098726Z"
+    },
+    {
+      "task": "batched-eval-parity",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-14__21-33-44",
+      "finished_at": "2026-12-14T16:05:36.641568Z"
+    },
+    {
+      "task": "layout-config-recreation",
+      "state": "pending",
+      "resolved": false,
+      "reward": null,
+      "error": null,
+      "error_message": null,
+      "job_dir": null,
+      "finished_at": null
+    },
+    {
+      "task": "cad-model",
+      "state": "resolved",
+      "resolved": true,
+      "reward": 1.0,
+      "error": null,
+      "error_message": null,
+      "job_dir": "2026-12-15__09-24-00",
+      "finished_at": "2026-12-15T03:54:58.147722Z"
+    }
+  ]
+}
