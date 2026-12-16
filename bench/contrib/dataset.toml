@@ -1,0 +1,19 @@
+# Dataset manifest for contrib/terminal-bench
+# Add tasks using: harbor dataset add <org>/<name>
+# Publish using: harbor publish
+
+[dataset]
+name = "contrib/terminal-bench"
+version = "1.0.0"
+description = ""
+authors = []
+keywords = []
+
+[[tasks]]
+name = "terminal-bench/escalation-policy-audit"
+digest = "sha256:725d36d3a7969b1a63bd7c6c0742c44a7af8f0d90a03246174c7f808ecadb2d4"
+
+[[tasks]]
+name = "terminal-bench/score-provenance-audit"
+digest = "sha256:28817d0a7cd7a7fa1a791fb46254780bad12a4b16417714d3356398c6cf9b88a"
+
