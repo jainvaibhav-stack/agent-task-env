@@ -1,0 +1,35 @@
+{
+  "run": "docs-code-drift-oracle",
+  "date": "2026-12-16",
+  "status": "complete",
+  "agent": "oracle",
+  "host": "daytona",
+  "tasks_source": "contrib/terminal-bench/docs-code-drift in this repository, run as a local task set",
+  "command": "harbor run -p <dir holding docs-code-drift> -a oracle -k 1 -n 1 --env daytona --environment-build-timeout-multiplier 8",
+  "job_id": "0fd7dfd0-9612-4103-a45f-2cc7e0d245e7",
+  "counts": {
+    "n_completed_trials": 1,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null
+  },
+  "finished_at": "2026-12-16T09:25:10.406802",
+  "tasks": [
+    {
+      "task": "docs-code-drift",
+      "trial": "docs-code-drift__nZt7fdz",
+      "reward": 1.0,
+      "resolved": true,
+      "error": null,
+      "error_message": null,
+      "started_at": "2026-12-16T03:54:26.234058Z",
+      "finished_at": "2026-12-16T03:55:10.403212Z"
+    }
+  ],
+  "note": "The third contributed task, built from its own Dockerfile, solved by its reference solution and graded by a separate verifier container. The verifier checks the report against the visible docs and then runs the submitted checker on a second package and docs set the agent has never seen."
+}
