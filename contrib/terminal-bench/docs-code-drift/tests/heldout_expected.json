@@ -1,0 +1,14 @@
+[
+  {
+    "file": "api.md",
+    "line": 5,
+    "kind": "SIGNATURE",
+    "symbol": "apply_discount"
+  },
+  {
+    "file": "api.md",
+    "line": 7,
+    "kind": "DEFAULT",
+    "symbol": "tax_for"
+  }
+]

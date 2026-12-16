@@ -94,7 +94,7 @@ class ResultsTest(unittest.TestCase):
 
 
 class ContributedTaskTest(unittest.TestCase):
-    tasks = ["escalation-policy-audit", "score-provenance-audit"]
+    tasks = ["escalation-policy-audit", "score-provenance-audit", "docs-code-drift"]
 
     def read(self, task, relative):
         return (CONTRIB / task / relative).read_text()

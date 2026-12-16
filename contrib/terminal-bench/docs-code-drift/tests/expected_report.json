@@ -1,0 +1,44 @@
+[
+  {
+    "file": "api.md",
+    "line": 9,
+    "kind": "LIMIT",
+    "symbol": "apply_discount"
+  },
+  {
+    "file": "api.md",
+    "line": 11,
+    "kind": "VALUE",
+    "symbol": "US"
+  },
+  {
+    "file": "api.md",
+    "line": 13,
+    "kind": "SIGNATURE",
+    "symbol": "invoice_total"
+  },
+  {
+    "file": "cli.md",
+    "line": 11,
+    "kind": "DEFAULT",
+    "symbol": "region"
+  },
+  {
+    "file": "cli.md",
+    "line": 15,
+    "kind": "CLI_FLAG",
+    "symbol": "dry-run"
+  },
+  {
+    "file": "cli.md",
+    "line": 17,
+    "kind": "EXIT_CODE",
+    "symbol": "unknown command"
+  },
+  {
+    "file": "errors.md",
+    "line": 9,
+    "kind": "EXIT_CODE",
+    "symbol": "unhandled error"
+  }
+]
